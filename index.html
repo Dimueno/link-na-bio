@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- metatags:inicio (geradas por scripts/gerar-metatags.mjs; não edite à mão) -->
+  <title>Fernando Cruz</title>
+  <meta name="description" content="Engenheiro de software · suporte, folha de pagamento e produção cultural">
+  <link rel="canonical" href="https://dimueno.github.io/link-na-bio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://dimueno.github.io/link-na-bio/">
+  <meta property="og:title" content="Fernando Cruz">
+  <meta property="og:description" content="Engenheiro de software · suporte, folha de pagamento e produção cultural">
+  <meta property="og:image" content="https://dimueno.github.io/link-na-bio/img/capa.png">
+  <meta property="og:image:alt" content="Fernando Cruz">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- metatags:fim -->
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- Aplica o tema salvo antes de desenhar a página, para não "piscar" -->
+  <script>
+    try {
+      var tema = new URLSearchParams(location.search).get("tema") || localStorage.getItem("tema");
+      if (tema === "claro" || tema === "escuro") document.documentElement.dataset.tema = tema;
+    } catch (erro) { /* armazenamento bloqueado: segue o tema do aparelho */ }
+  </script>
+</head>
+<body>
+  <main class="pagina">
+    <div class="barra">
+      <button type="button" class="botao-redondo" id="botao-tema" aria-label="Alternar tema"></button>
+    </div>
+
+    <header class="perfil">
+      <img class="perfil-foto" id="foto" src="img/foto.jpg" alt="" width="112" height="112">
+      <h1 id="nome"></h1>
+      <p id="frase"></p>
+      <ul class="redes" id="redes" aria-label="Redes sociais"></ul>
+    </header>
+
+    <nav aria-label="Links">
+      <ul class="links" id="links"></ul>
+    </nav>
+
+    <div class="acoes">
+      <button type="button" class="botao-acao" id="botao-copiar">Copiar link</button>
+      <button type="button" class="botao-acao" id="botao-compartilhar" hidden>Compartilhar</button>
+    </div>
+    <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+    <noscript><p>Ative o JavaScript para ver os links.</p></noscript>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
