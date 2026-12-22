@@ -1,0 +1,135 @@
+/* Estilos pensados primeiro para o celular. Cores vêm de tema.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte);
+  line-height: 1.5;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+svg { width: 1.4rem; height: 1.4rem; flex: none; }
+[hidden] { display: none !important; }
+
+.pagina {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: var(--espaco) var(--espaco) 2rem;
+}
+
+.barra { display: flex; justify-content: flex-end; }
+
+/* Topo: foto, nome, frase e redes */
+.perfil { text-align: center; }
+
+.perfil-foto {
+  border-radius: 50%;
+  border: 3px solid var(--cor-destaque);
+  object-fit: cover;
+  background: var(--cor-superficie);
+}
+
+h1 { margin: 0.75rem 0 0.25rem; font-size: 1.5rem; }
+.perfil p { margin: 0 auto; max-width: 24rem; color: var(--cor-texto-suave); }
+
+.redes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+/* Botões redondos (redes e tema). 44px é o mínimo confortável para o toque */
+.botao-redondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+/* Lista de links */
+.links { display: grid; gap: 0.75rem; }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  box-shadow: var(--sombra);
+  text-decoration: none;
+}
+
+.link svg { color: var(--cor-destaque); }
+.link-texto { display: grid; min-width: 0; }
+.link-titulo { font-weight: 600; }
+.link-descricao { font-size: 0.875rem; color: var(--cor-texto-suave); }
+
+.link, .botao-redondo, .botao-acao {
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+.link:hover, .botao-redondo:hover, .botao-acao:hover {
+  border-color: var(--cor-destaque);
+  transform: translateY(-2px);
+}
+
+/* Contorno visível para quem navega pelo teclado */
+:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 3px; }
+
+.acoes { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
+.botao-acao {
+  flex: 1;
+  min-height: 2.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--cor-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Aviso fixo no pé da tela, visível de qualquer ponto da página */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--raio);
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.aviso:empty { opacity: 0; pointer-events: none; }
+
+@media (min-width: 40rem) {
+  .pagina { padding-top: 2rem; }
+  h1 { font-size: 1.75rem; }
+}
+
+/* Respeita quem pede menos animação no aparelho */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
